@@ -1,36 +1,78 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TaskClaw
+
+TaskClaw is a local-first task and pending-work tracker built as a website project by OpenClaw agents under Viraj Shah's direction.
+
+It helps capture tasks manually or from natural language, track status and priority, view productivity reports, and schedule reminders through OpenClaw cron when configured.
+
+## Features
+
+- Manual task creation and editing
+- Natural-language task creation for the MVP
+- Local SQLite task storage with Prisma
+- Dashboard counts and task overview
+- Task list with search and filters
+- Task detail, status updates, soft delete, and restore flow
+- Priority, category, due date, and reminder fields
+- Daily summary and weekly productivity report
+- REST-style API routes
+- Optional OpenClaw cron-based reminder delivery
+
+## Tech Stack
+
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- Prisma
+- SQLite
 
 ## Getting Started
 
-First, run the development server:
+1. Install dependencies:
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+   ```bash
+   npm install
+   ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Create local environment config:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+   ```bash
+   cp .env.example .env
+   ```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+3. Prepare Prisma:
 
-## Learn More
+   ```bash
+   npx prisma generate
+   npx prisma db push
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+4. Build the project:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+   ```bash
+   npm run build
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+5. Start development server when needed:
 
-## Deploy on Vercel
+   ```bash
+   npm run dev
+   ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Environment Variables
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+See `.env.example` for safe placeholder values.
+
+Do not commit real `.env` files, tokens, API keys, Discord bot tokens, database files, or generated build artifacts.
+
+## Documentation
+
+Additional project documentation is available in `docs/`, including architecture, design notes, reminder behavior, QA, and security reports.
+
+## Attribution
+
+This project was developed by OpenClaw agents under Viraj Shah's direction.
+
+## Security Note
+
+This repository is prepared for public sharing. Local secrets and runtime files should stay uncommitted through `.gitignore`.

@@ -1,26 +1,248 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Core colors - Professional Indigo/Slate */
+  --background: #0b0c10;
+  --foreground: #f1f5f9;
+  --surface: #15161b;
+  --surface-elevated: #1e2028;
+  --surface-hover: #252836;
+  
+  /* Primary - Indigo */
+  --primary: #6366f1;
+  --primary-light: #818cf8;
+  --primary-dark: #4f46e5;
+  --primary-muted: rgba(99, 102, 241, 0.15);
+  
+  /* Borders */
+  --border: rgba(255, 255, 255, 0.06);
+  --border-subtle: rgba(255, 255, 255, 0.04);
+  --border-focus: rgba(99, 102, 241, 0.5);
+  
+  /* Text */
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --text-inverse: #0b0c10;
+  
+  /* === PURPOSEFUL COLOR SYSTEM === */
+  /* Status colors - semantic meaning */
+  --status-pending: #94a3b8;
+  --status-pending-bg: rgba(148, 163, 184, 0.1);
+  --status-inprogress: #3b82f6;
+  --status-inprogress-bg: rgba(59, 130, 246, 0.1);
+  --status-blocked: #f59e0b;
+  --status-blocked-bg: rgba(245, 158, 11, 0.1);
+  --status-completed: #22c55e;
+  --status-completed-bg: rgba(34, 197, 94, 0.1);
+  
+  /* Priority colors - urgency-based */
+  --priority-high: #ef4444;
+  --priority-high-bg: rgba(239, 68, 68, 0.1);
+  --priority-high-border: rgba(239, 68, 68, 0.3);
+  --priority-medium: #f59e0b;
+  --priority-medium-bg: rgba(245, 158, 11, 0.1);
+  --priority-medium-border: rgba(245, 158, 11, 0.3);
+  --priority-low: #10b981;
+  --priority-low-bg: rgba(16, 185, 129, 0.1);
+  --priority-low-border: rgba(16, 185, 129, 0.3);
+  
+  /* Due date colors - time-based urgency */
+  --due-overdue: #ef4444;
+  --due-overdue-bg: rgba(239, 68, 68, 0.12);
+  --due-today: #f97316;
+  --due-today-bg: rgba(249, 115, 22, 0.12);
+  --due-soon: #eab308;
+  --due-soon-bg: rgba(234, 179, 8, 0.12);
+  --due-normal: #64748b;
+  --due-far: #10b981;
+  --due-far-bg: rgba(16, 185, 129, 0.12);
+  
+  /* Stats & Insights */
+  --stat-positive: #22c55e;
+  --stat-negative: #ef4444;
+  --stat-neutral: #64748b;
+  --insight-primary: #6366f1;
+  --insight-secondary: #ec4899;
+  
+  /* Team colors */
+  --team-leo: #8b5cf6;
+  --team-reo: #06b6d4;
+  --team-nova: #f59e0b;
+  --team-atlas: #10b981;
+  --team-forge: #ef4444;
+  --team-scout: #6366f1;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary: var(--primary);
+  --color-surface: var(--surface);
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Base styles */
+html {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+}
+
+/* Modern scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* Selection */
+::selection {
+  background: rgba(99, 102, 241, 0.3);
+  color: var(--foreground);
+}
+
+/* Focus styles */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-12px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulse-subtle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out;
+}
+
+.animate-slide-in {
+  animation: slideIn 0.3s ease-out;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.3s ease-out;
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 2s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* Status & Priority utility classes */
+.status-pending { color: var(--status-pending); background: var(--status-pending-bg); }
+.status-inprogress { color: var(--status-inprogress); background: var(--status-inprogress-bg); }
+.status-blocked { color: var(--status-blocked); background: var(--status-blocked-bg); }
+.status-completed { color: var(--status-completed); background: var(--status-completed-bg); }
+
+.priority-high { color: var(--priority-high); background: var(--priority-high-bg); border-color: var(--priority-high-border); }
+.priority-medium { color: var(--priority-medium); background: var(--priority-medium-bg); border-color: var(--priority-medium-border); }
+.priority-low { color: var(--priority-low); background: var(--priority-low-bg); border-color: var(--priority-low-border); }
+
+.due-overdue { color: var(--due-overdue); background: var(--due-overdue-bg); }
+.due-today { color: var(--due-today); background: var(--due-today-bg); }
+.due-soon { color: var(--due-soon); background: var(--due-soon-bg); }
+.due-normal { color: var(--due-normal); }
+.due-far { color: var(--due-far); background: var(--due-far-bg); }
+
+/* Card hover effects */
+.card-hover {
+  transition: all 0.2s ease;
+}
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+/* Section headers */
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 1rem;
+}
+
+.section-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+/* Kanban specific */
+.kanban-column {
+  min-height: 200px;
+}
+
+.kanban-card {
+  cursor: grab;
+  transition: all 0.2s ease;
+}
+
+.kanban-card:active {
+  cursor: grabbing;
+  transform: scale(1.02);
+}
+
+/* Progress bars */
+.progress-bar {
+  height: 4px;
+  background: var(--surface-hover);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.5s ease;
 }
